@@ -25,6 +25,14 @@ class Customer:
     def get_purchase_history(self):
         """Return the customer's purchase history."""
         return self.purchase_history
+    
+    def get_order_count(self):
+        """Return the total number of orders placed by this customer."""
+        return len(self.purchase_history)
+    
+    def get_total_spent(self):
+        """Calculate the total amount spent across all orders."""
+        return sum(order.total_cost for order in self.purchase_history)
 
 
 class FoodItem:
@@ -69,6 +77,18 @@ class Menu:
     def get_all_items(self):
         """Return all items in the menu."""
         return self.items
+    
+    def get_items_by_price_range(self, min_price, max_price):
+        """Return items within the specified price range (inclusive)."""
+        return [item for item in self.items if min_price <= item.price <= max_price]
+    
+    def sort_by_popularity(self):
+        """Return items sorted by popularity rating (highest to lowest)."""
+        return sorted(self.items, key=lambda item: item.popularity_rating, reverse=True)
+    
+    def sort_by_price(self, ascending=True):
+        """Return items sorted by price. ascending=True sorts low to high, False sorts high to low."""
+        return sorted(self.items, key=lambda item: item.price, reverse=not ascending)
 
 
 class Order:
@@ -105,3 +125,13 @@ class Order:
         receipt += "-" * 40 + "\n"
         receipt += f"Total: ${self.total_cost:.2f}\n"
         return receipt
+    
+    def get_item_count(self):
+        """Return the number of items in this order."""
+        return len(self.items)
+    
+    def get_average_item_price(self):
+        """Calculate and return the average price of items in this order."""
+        if len(self.items) == 0:
+            return 0.0
+        return self.total_cost / len(self.items)
